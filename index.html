@@ -28,7 +28,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
 @keyframes balanco{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 
 /* hero */
-.hero{position:relative;color:var(--branco);min-height:min(92vh,760px);display:flex;align-items:center;padding:110px 0 56px;background:#231F20 url("https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TTE9e6Y7U5tv7KkuRhLPkWKItCf41miOA3ryvX3Dz_yBwhXvxeZvXl0ZN5hDyoVZhgicdp0Zk3DZPmRYBXSLvBoPD3LB2FEdMGFpejY5KI6F73SOtYiI6YjtbTqdFZaLU2Usd8=w1600") center/cover no-repeat;overflow:hidden}
+.hero{position:relative;color:var(--branco);min-height:min(92vh,760px);display:flex;align-items:center;padding:110px 0 56px;background:#231F20;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(25,20,20,.72) 0%,rgba(25,20,20,.82) 55%,rgba(25,20,20,.94) 100%)}
 .hero .wrap{position:relative;display:grid;gap:22px;justify-items:center;text-align:center}
 .logo-svg{width:min(380px,82vw);height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
@@ -112,6 +112,36 @@ body{overflow-x:clip}
  .rolo{grid-auto-columns:42%}
 }
 @media(min-width:1200px){.hero{min-height:88vh}}
+
+/* animações */
+.hero-bg{position:absolute;inset:-4%;background:url("https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TTE9e6Y7U5tv7KkuRhLPkWKItCf41miOA3ryvX3Dz_yBwhXvxeZvXl0ZN5hDyoVZhgicdp0Zk3DZPmRYBXSLvBoPD3LB2FEdMGFpejY5KI6F73SOtYiI6YjtbTqdFZaLU2Usd8=w1600") center/cover no-repeat;animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.hero::before{z-index:1}.hero .wrap{z-index:2}
+.hero .wrap>*{opacity:0;animation:sobe .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero .logo-svg{animation:cai 1s cubic-bezier(.3,1.4,.5,1) .15s forwards}
+.hero h1{animation-delay:.55s}.hero p{animation-delay:.8s}.hero .botoes{animation-delay:1.05s}
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes cai{from{opacity:0;transform:translateY(-40px) scale(.9)}to{opacity:1;transform:none}}
+.fitas span{animation:entraFita .8s cubic-bezier(.3,1.5,.5,1) both,balanco 3.2s ease-in-out .8s infinite alternate}
+@keyframes entraFita{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.btn-dende{animation:pulsa 2.6s ease-in-out 2s infinite}
+@keyframes pulsa{0%,100%{box-shadow:4px 4px 0 var(--barro),0 0 0 0 rgba(242,178,27,.55)}50%{box-shadow:4px 4px 0 var(--barro),0 0 0 12px rgba(242,178,27,0)}}
+.btn{transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translate(-2px,-3px);filter:brightness(1.05)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--barro)}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
+.rv.in{opacity:1;transform:none}
+.rv-img{opacity:0;transform:scale(.92) rotate(var(--rot,0deg));transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
+.rv-img.in{opacity:1;transform:none}
+.rolo img,.mosaico img{transition:opacity .9s,transform .5s cubic-bezier(.2,.8,.2,1),filter .4s}
+.rolo img.in:hover,.mosaico img.in:hover{transform:scale(1.04) rotate(-1deg);filter:saturate(1.2)}
+.lista-pratos li{transition:padding .25s,color .25s}
+.lista-pratos li:hover{padding-left:10px;color:var(--laranja)}
+.falas p{transition:transform .3s}.falas p:hover{transform:translateY(-4px)}
+.zap-fixo{animation:quica 1s cubic-bezier(.3,1.6,.5,1) 2.2s both}
+@keyframes quica{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+.faixa div{animation-duration:30s}
+@media(prefers-reduced-motion:reduce){.hero .wrap>*,.rv,.rv-img{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -119,6 +149,7 @@ body{overflow-x:clip}
 <div class="fitas" aria-hidden="true"><span style="--c:var(--azul);--h:53px;--d:0.4s"></span><span style="--c:var(--dende);--h:63px;--d:0.7s"></span><span style="--c:var(--verde);--h:43px;--d:0.1s"></span><span style="--c:var(--vermelho);--h:63px;--d:0.8s"></span><span style="--c:var(--rosa);--h:56px;--d:1.1s"></span><span style="--c:var(--branco);--h:41px;--d:0.3s"></span><span style="--c:var(--azul);--h:72px;--d:0.5s"></span><span style="--c:var(--dende);--h:49px;--d:1.2s"></span><span style="--c:var(--verde);--h:54px;--d:0.3s"></span><span style="--c:var(--vermelho);--h:39px;--d:1.2s"></span><span style="--c:var(--rosa);--h:54px;--d:1.1s"></span><span style="--c:var(--branco);--h:50px;--d:0.2s"></span><span style="--c:var(--azul);--h:56px;--d:0.9s"></span><span style="--c:var(--dende);--h:61px;--d:0.1s"></span><span style="--c:var(--verde);--h:76px;--d:0.5s"></span><span style="--c:var(--vermelho);--h:62px;--d:0.7s"></span><span style="--c:var(--rosa);--h:49px;--d:0.3s"></span><span style="--c:var(--branco);--h:55px;--d:0.1s"></span><span style="--c:var(--azul);--h:73px;--d:1.2s"></span><span style="--c:var(--dende);--h:38px;--d:1.3s"></span><span style="--c:var(--verde);--h:74px;--d:1.0s"></span><span style="--c:var(--vermelho);--h:57px;--d:1.2s"></span><span style="--c:var(--rosa);--h:70px;--d:0.3s"></span><span style="--c:var(--branco);--h:65px;--d:0.8s"></span><span style="--c:var(--azul);--h:65px;--d:0.6s"></span><span style="--c:var(--dende);--h:52px;--d:0.4s"></span><span style="--c:var(--verde);--h:40px;--d:0.1s"></span><span style="--c:var(--vermelho);--h:67px;--d:0.9s"></span><span style="--c:var(--rosa);--h:55px;--d:0.7s"></span><span style="--c:var(--branco);--h:68px;--d:1.0s"></span><span style="--c:var(--azul);--h:47px;--d:1.4s"></span><span style="--c:var(--dende);--h:50px;--d:0.1s"></span><span style="--c:var(--verde);--h:50px;--d:0.9s"></span><span style="--c:var(--vermelho);--h:66px;--d:0.4s"></span><span style="--c:var(--rosa);--h:60px;--d:0.6s"></span><span style="--c:var(--branco);--h:75px;--d:0.4s"></span><span style="--c:var(--azul);--h:73px;--d:0.3s"></span><span style="--c:var(--dende);--h:58px;--d:0.1s"></span><span style="--c:var(--verde);--h:41px;--d:1.0s"></span><span style="--c:var(--vermelho);--h:55px;--d:1.1s"></span></div>
 
 <header class="hero" role="img" aria-label="Fachada laranja do Restaurante Sabor da Bahia">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="Restaurante Sabor da Bahia — Comida típica nordestina"><path d="M220 92 A80 80 0 0 1 380 92 Z" fill="#F26A1B"/>
 <rect x="212" y="90" width="176" height="6" rx="3" fill="#F26A1B"/>
@@ -149,35 +180,35 @@ body{overflow-x:clip}
 <section id="pratos">
   <div class="wrap carros">
     <div>
-      <h2 class="titulo">Os pratos que fazem a fama da casa</h2>
-      <p class="sub">Porção generosa é regra. Uma travessa costuma servir mais de uma pessoa.</p>
+      <h2 class="titulo rv">Os pratos que fazem a fama da casa</h2>
+      <p class="sub rv" style="--dl:.12s">Porção generosa é regra. Uma travessa costuma servir mais de uma pessoa.</p>
       <ul class="lista-pratos" style="margin-top:28px">
-        <li>Baião de dois com carne de sol <b>★</b></li>
-        <li>Baião de dois com picanha</li>
-        <li>Carne de sol com mandioca</li>
-        <li>Feijoada</li>
-        <li>Carne seca na travessa</li>
+        <li class="rv">Baião de dois com carne de sol <b>★</b></li>
+        <li class="rv">Baião de dois com picanha</li>
+        <li class="rv">Carne de sol com mandioca</li>
+        <li class="rv">Feijoada</li>
+        <li class="rv">Carne seca na travessa</li>
       </ul>
       <div class="botoes" style="margin-top:28px"><a class="btn btn-dende" href="https://app.anota.ai/m/U7xJ-vSrw" target="_blank" rel="noopener">Ver cardápio completo</a></div>
     </div>
     <div class="rolo">
-      <img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TNy1f8QJ-rMLCoqJribrrGDNVNDHN4-SV3CDpXFBSMwrS1tiRPrs8xVt-bQ0_-E0TMBiktEez2ROWsUxypeWiIH33lcincfuWpVru8nZ8nck_K60uuIjL82kmES4qWm5L1uBmFMw=w800" alt="Travessa com linguiça, carnes e arroz">
-      <img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SnjdRA1BZd0Gta7hn6FFoBOsll5nD-9sF3S68Q1My6YOoZ1TlUFHIzowxey1JeQrAoi1_3SGDOGYDm9dL72ybfnZOz1OarfvvlgRwgQ4nHu40VVlbBUFRYU-1NblUV0O9t9AQQSA=w600" alt="Prato com carne e mandioca">
-      <img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Robiq56iZiOURuYNmAJXMrE8bJ_JxsZ6UCulNf_nt6AYLaC25gX5DK3zMLoeF6PhYuplD2chywNAsvQZvnTuWcM2t6cPkQL9fyJGYsB9gLVG-YXwSomo7sGOiex194fUhGBB7z=w600" alt="Carne na brasa">
-      <img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RXsRTZ-VTptETyVAegj_dcZxq3RM84ceLIYyy9Q__8T0IO4_gLIJiWmBbb7tVJbbBECTffJAT-UN44xeSSYrlprlcyta7rcm5TQ_0GpVdHNZ6ysC8VwGDt53qVjeIsCDc8zrU=w600" alt="Baião de dois com carne">
-      <img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S5h98mAtqI0toywHHHYEtmXOs5B6uTkYBpv8Tgz1IO9930_8AA8vdj___CkSEekkPt5oA1rL8CeRBY6tbzpVXV_3sDIYSOdQ65y_Mf-2uY_iAQzit3REPpnMut5KciqBRAJmB3=w600" alt="Mesa com feijoada e acompanhamentos">
+      <img class="rv-img" style="--rot:-2deg;--dl:0.0s" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TNy1f8QJ-rMLCoqJribrrGDNVNDHN4-SV3CDpXFBSMwrS1tiRPrs8xVt-bQ0_-E0TMBiktEez2ROWsUxypeWiIH33lcincfuWpVru8nZ8nck_K60uuIjL82kmES4qWm5L1uBmFMw=w800" alt="Travessa com linguiça, carnes e arroz">
+      <img class="rv-img" style="--rot:2deg;--dl:0.1s" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SnjdRA1BZd0Gta7hn6FFoBOsll5nD-9sF3S68Q1My6YOoZ1TlUFHIzowxey1JeQrAoi1_3SGDOGYDm9dL72ybfnZOz1OarfvvlgRwgQ4nHu40VVlbBUFRYU-1NblUV0O9t9AQQSA=w600" alt="Prato com carne e mandioca">
+      <img class="rv-img" style="--rot:-1.5deg;--dl:0.2s" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Robiq56iZiOURuYNmAJXMrE8bJ_JxsZ6UCulNf_nt6AYLaC25gX5DK3zMLoeF6PhYuplD2chywNAsvQZvnTuWcM2t6cPkQL9fyJGYsB9gLVG-YXwSomo7sGOiex194fUhGBB7z=w600" alt="Carne na brasa">
+      <img class="rv-img" style="--rot:1.5deg;--dl:0.3s" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RXsRTZ-VTptETyVAegj_dcZxq3RM84ceLIYyy9Q__8T0IO4_gLIJiWmBbb7tVJbbBECTffJAT-UN44xeSSYrlprlcyta7rcm5TQ_0GpVdHNZ6ysC8VwGDt53qVjeIsCDc8zrU=w600" alt="Baião de dois com carne">
+      <img class="rv-img" style="--rot:-2deg;--dl:0.4s" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S5h98mAtqI0toywHHHYEtmXOs5B6uTkYBpv8Tgz1IO9930_8AA8vdj___CkSEekkPt5oA1rL8CeRBY6tbzpVXV_3sDIYSOdQ65y_Mf-2uY_iAQzit3REPpnMut5KciqBRAJmB3=w600" alt="Mesa com feijoada e acompanhamentos">
     </div>
   </div>
 </section>
 
 <section class="voz">
   <div class="wrap">
-    <h2 class="titulo">O que o pessoal comenta</h2>
-    <p class="nota">4,4 no Google, com mais de 1.280 avaliações</p>
+    <h2 class="titulo rv">O que o pessoal comenta</h2>
+    <p class="nota rv" style="--dl:.1s">4,4 no Google, com mais de 1.280 avaliações</p>
     <div class="falas">
-      <p>Comida saborosa e bem servida, principalmente o baião de dois.</p>
-      <p>Atendimento bom e ambiente agradável.</p>
-      <p>Preço acessível pelo tamanho do prato.</p>
+      <p class="rv" style="--dl:0.15s">Comida saborosa e bem servida, principalmente o baião de dois.</p>
+      <p class="rv" style="--dl:0.30s">Atendimento bom e ambiente agradável.</p>
+      <p class="rv" style="--dl:0.45s">Preço acessível pelo tamanho do prato.</p>
     </div>
     <p class="ressalva">Resumo do que os clientes escrevem nas avaliações do Google.</p>
   </div>
@@ -185,14 +216,14 @@ body{overflow-x:clip}
 
 <section id="espaco">
   <div class="wrap">
-    <h2 class="titulo">Venha comer com a família</h2>
-    <p class="sub">Salão amplo na Travessa Jameleiro, com mesa pra turma toda. Domingo é dia de casa cheia.</p>
+    <h2 class="titulo rv">Venha comer com a família</h2>
+    <p class="sub rv" style="--dl:.12s">Salão amplo na Travessa Jameleiro, com mesa pra turma toda. Domingo é dia de casa cheia.</p>
     <div class="mosaico">
-      <img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TNy1f8QJ-rMLCoqJribrrGDNVNDHN4-SV3CDpXFBSMwrS1tiRPrs8xVt-bQ0_-E0TMBiktEez2ROWsUxypeWiIH33lcincfuWpVru8nZ8nck_K60uuIjL82kmES4qWm5L1uBmFMw=w1000" alt="Travessa servida no salão">
-      <img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TDxSSNl0ZTT2mmVJXN0SmdqJqa6CyOuM38MhgGQDOWr2i7b_HYYIRzc_-cKj_y_4iZbuWsvdmVATXWXW7Yog62KcoqeZxiDKIT2Jgpbm1csiHUxykbd9dCpi7L_scUXshCUu8=w600" alt="Salão do restaurante">
-      <img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RxLhdFl9MFy_Vnj_o9o3qbeEooDqC4DQ_bIpATfjmVXRa70csLcd3YsYvsT2kkflI_JPHJOx_3letw3iBH0FFDVC6DqyeDWiNTufEhoqqi413fJf6eLvNEp90NIN5UWvFpyjQz=w600" alt="Mesas do salão">
-      <img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SSEVJIsVp1Bm3s-eyWK-97b_OxhMV1YhD63Jd-4t5Z1imNXRCaHvbHTSgQFyQQptzNljUsjh_Q8hgmeQwxU0Uas9DFEvhOdPrmzLyhVL5iwIZ19vSLfYCcI4yMYkbTDttRxyHG=w600" alt="Letreiro do restaurante">
-      <img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SQ9V6gv1upuGFbdTYLETqGAcZez6jQ4WksY4cC2--qEdGc50MdYiwhwOqfmF5P7uKuxCGZL7oGv5Wmu0OpUtLS0k2ZFGyrJpW5Mf2f6E4a9RgNMjjxCwJhhEWYqZCWJl62O_4f=w600" alt="Interior do restaurante">
+      <img class="rv-img" style="--rot:-2deg;--dl:0.0s" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TNy1f8QJ-rMLCoqJribrrGDNVNDHN4-SV3CDpXFBSMwrS1tiRPrs8xVt-bQ0_-E0TMBiktEez2ROWsUxypeWiIH33lcincfuWpVru8nZ8nck_K60uuIjL82kmES4qWm5L1uBmFMw=w1000" alt="Travessa servida no salão">
+      <img class="rv-img" style="--rot:2deg;--dl:0.1s" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TDxSSNl0ZTT2mmVJXN0SmdqJqa6CyOuM38MhgGQDOWr2i7b_HYYIRzc_-cKj_y_4iZbuWsvdmVATXWXW7Yog62KcoqeZxiDKIT2Jgpbm1csiHUxykbd9dCpi7L_scUXshCUu8=w600" alt="Salão do restaurante">
+      <img class="rv-img" style="--rot:-1.5deg;--dl:0.2s" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RxLhdFl9MFy_Vnj_o9o3qbeEooDqC4DQ_bIpATfjmVXRa70csLcd3YsYvsT2kkflI_JPHJOx_3letw3iBH0FFDVC6DqyeDWiNTufEhoqqi413fJf6eLvNEp90NIN5UWvFpyjQz=w600" alt="Mesas do salão">
+      <img class="rv-img" style="--rot:1.5deg;--dl:0.3s" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SSEVJIsVp1Bm3s-eyWK-97b_OxhMV1YhD63Jd-4t5Z1imNXRCaHvbHTSgQFyQQptzNljUsjh_Q8hgmeQwxU0Uas9DFEvhOdPrmzLyhVL5iwIZ19vSLfYCcI4yMYkbTDttRxyHG=w600" alt="Letreiro do restaurante">
+      <img class="rv-img" style="--rot:-2deg;--dl:0.4s" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SQ9V6gv1upuGFbdTYLETqGAcZez6jQ4WksY4cC2--qEdGc50MdYiwhwOqfmF5P7uKuxCGZL7oGv5Wmu0OpUtLS0k2ZFGyrJpW5Mf2f6E4a9RgNMjjxCwJhhEWYqZCWJl62O_4f=w600" alt="Interior do restaurante">
     </div>
   </div>
 </section>
@@ -200,9 +231,9 @@ body{overflow-x:clip}
 <section class="pedido" id="pedido">
   <div class="wrap">
     <div>
-      <h2 class="titulo">Peça em casa ou venha até a gente</h2>
-      <p class="sub">Delivery todos os dias até 18h30, pelo cardápio online ou pelo WhatsApp.</p>
-      <table class="horarios" style="margin:28px 0">
+      <h2 class="titulo rv">Peça em casa ou venha até a gente</h2>
+      <p class="sub rv" style="--dl:.12s">Delivery todos os dias até 18h30, pelo cardápio online ou pelo WhatsApp.</p>
+      <table class="horarios rv" style="margin:28px 0">
         <tr><td>Segunda a sábado</td><td>11h às 21h30</td></tr>
         <tr><td>Domingo e feriado</td><td>11h às 17h</td></tr>
         <tr><td>Delivery</td><td>até 18h30</td></tr>
@@ -213,7 +244,7 @@ body{overflow-x:clip}
       </div>
     </div>
     <div>
-      <iframe class="mapa" loading="lazy" title="Mapa do Sabor da Bahia" src="https://www.google.com/maps?q=Sabor+Da+Bahia,+Tv.+Jameleiro,+106,+S%C3%A3o+Paulo&output=embed"></iframe>
+      <iframe class="mapa rv" loading="lazy" title="Mapa do Sabor da Bahia" src="https://www.google.com/maps?q=Sabor+Da+Bahia,+Tv.+Jameleiro,+106,+S%C3%A3o+Paulo&output=embed"></iframe>
       <p class="end">Tv. Jameleiro, 106 · Parque Residencial Cocaia, São Paulo</p>
       <a class="btn btn-dende" href="https://www.google.com/maps/dir/?api=1&destination=Sabor+Da+Bahia+Tv.+Jameleiro+106+S%C3%A3o+Paulo" target="_blank" rel="noopener">Como chegar</a>
     </div>
@@ -230,5 +261,6 @@ body{overflow-x:clip}
 </footer>
 
 <a class="zap-fixo" href="https://wa.me/551159335919?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">WhatsApp</a>
+<script>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.rv,.rv-img').forEach(el=>io.observe(el));document.querySelectorAll('.lista-pratos li').forEach((li,k)=>li.style.setProperty('--dl',(k*.08)+'s'))}</script>
 </body>
 </html>
