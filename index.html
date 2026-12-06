@@ -29,11 +29,11 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
 
 /* hero */
 .hero{position:relative;color:var(--branco);min-height:min(92vh,760px);display:flex;align-items:center;padding:110px 0 56px;background:#231F20 url("https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TTE9e6Y7U5tv7KkuRhLPkWKItCf41miOA3ryvX3Dz_yBwhXvxeZvXl0ZN5hDyoVZhgicdp0Zk3DZPmRYBXSLvBoPD3LB2FEdMGFpejY5KI6F73SOtYiI6YjtbTqdFZaLU2Usd8=w1600") center/cover no-repeat;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,31,32,.35) 0%,rgba(35,31,32,.55) 45%,rgba(35,31,32,.92) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(25,20,20,.72) 0%,rgba(25,20,20,.82) 55%,rgba(25,20,20,.94) 100%)}
 .hero .wrap{position:relative;display:grid;gap:22px;justify-items:center;text-align:center}
 .logo-svg{width:min(380px,82vw);height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
 .hero h1{font-size:clamp(38px,8.5vw,80px);text-shadow:3px 3px 0 var(--laranja);max-width:16ch;text-wrap:balance}
-.hero p{font-size:clamp(17px,2.2vw,20px);max-width:36ch;text-wrap:balance}
+.hero p{font-size:clamp(17px,2.2vw,20px);text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:36ch;text-wrap:balance}
 .hero .botoes{justify-content:center}
 .botoes{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;transition:transform .15s}
